@@ -6,8 +6,13 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '在庫補充',
+    reports: 'レポート',
     companyName: '触媒コンポーネンツ',
-    subtitle: '在庫管理システム'
+    subtitle: '在庫管理システム',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開',
+    openMenu: 'ナビゲーションメニューを開く'
   },
 
   // Dashboard
@@ -112,6 +117,9 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '発注済み注文',
+    noSubmittedOrders: '発注済みの注文はまだありません',
+    submittedLoadFailed: '発注済み注文の読み込みに失敗しました',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -125,7 +133,9 @@ export default {
       totalValue: '合計金額',
       status: 'ステータス',
       expectedDelivery: '予定配達日',
-      actualDelivery: '実際の配達日'
+      actualDelivery: '実際の配達日',
+      totalCost: '合計原価',
+      leadTime: 'リードタイム（日）'
     }
   },
 
@@ -188,6 +198,32 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '在庫補充',
+    description: '予算内での推奨補充数量',
+    budget: '予算',
+    recommendations: '推奨事項',
+    empty: 'この予算では推奨される補充はありません',
+    loadFailed: '推奨補充の読み込みに失敗しました',
+    placeOrder: '発注する',
+    placingOrder: '発注中...',
+    orderPlaced: '注文 {orderNumber} を送信しました。予定配達日: {date}',
+    orderFailed: '注文の送信に失敗しました。もう一度お試しください。',
+    total: '合計',
+    table: {
+      sku: 'SKU',
+      name: '名称',
+      onHand: '在庫数',
+      forecastedDemand: '予測需要',
+      shortfall: '不足数',
+      recommendedQuantity: '推奨数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム（日）'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -204,6 +240,7 @@ export default {
     shipped: '出荷済み',
     processing: '処理中',
     backordered: 'バックオーダー',
+    submitted: '送信済み',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
     adequate: '適量'

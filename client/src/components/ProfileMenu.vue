@@ -2,6 +2,9 @@
   <div class="profile-menu">
     <button
       class="profile-button"
+      :class="{ compact }"
+      :aria-label="compact ? currentUser.name : null"
+      :title="compact ? currentUser.name : null"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -78,6 +81,10 @@ import { ref, computed } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useI18n } from '../composables/useI18n'
 
+defineProps({
+  compact: { type: Boolean, default: false }
+})
+
 const { currentUser, logout, getInitials } = useAuth()
 const { t } = useI18n()
 
@@ -121,6 +128,7 @@ const handleLogout = () => {
 }
 
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -133,12 +141,28 @@ const handleLogout = () => {
   font-family: inherit;
 }
 
+.profile-button.compact {
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.profile-button.compact .profile-name,
+.profile-button.compact .chevron {
+  display: none;
+}
+
+.profile-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .profile-button:hover {
   background: #f8fafc;
   border-color: #cbd5e1;
 }
 
 .avatar {
+  flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -153,6 +177,12 @@ const handleLogout = () => {
 }
 
 .profile-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
   font-size: 0.875rem;
   font-weight: 500;
   color: #0f172a;
@@ -160,18 +190,22 @@ const handleLogout = () => {
 
 .chevron {
   color: #64748b;
+  transform: rotate(180deg);
   transition: transform 0.2s ease;
 }
 
 .chevron-open {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  top: auto;
+  right: auto;
   min-width: 280px;
+  max-width: calc(100vw - 2rem);
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;

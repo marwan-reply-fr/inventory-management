@@ -1,0 +1,89 @@
+/*
+ * Design tokens for the SaaS redesign. Copy into the app's global stylesheet
+ * (for example the unscoped <style> block in App.vue, or src/styles/tokens.css
+ * imported from main.js).
+ *
+ * Before adopting these values, compare them with the colors the app already
+ * uses and replace the defaults below with the app's own palette. The goal is a
+ * consistent system, not a new brand.
+ */
+:root {
+  /* Spacing: 4px base scale. Use these for every margin, padding, and gap. */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Surfaces and text */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-faint: #94a3b8;
+
+  /* Brand and status. Each status has a solid and a soft (tinted background) variant. */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  /* Sidebar. Light by default. For a dark sidebar, use the commented values. */
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 72px;
+  --sidebar-bg: #ffffff;                 /* dark: #0f172a */
+  --sidebar-border: var(--color-border); /* dark: #1e293b */
+  --sidebar-text: #475569;               /* dark: #cbd5e1 */
+  --sidebar-text-strong: #0f172a;        /* dark: #ffffff */
+  --sidebar-item-hover-bg: #f1f5f9;      /* dark: #1e293b */
+  --sidebar-item-active-bg: #eff6ff;     /* dark: #1d4ed8 */
+  --sidebar-item-active-text: #2563eb;   /* dark: #ffffff */
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Motion */
+  --transition: 150ms ease;
+
+  /*
+   * Stacking order. Keep the sidebar BELOW modals. Existing modals often use a
+   * hard-coded z-index, so check what they use and keep --z-modal above it.
+   */
+  --z-sidebar: 100;
+  --z-overlay: 90;
+  --z-dropdown: 200;
+  --z-modal: 1000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition: 0ms; }
+}
