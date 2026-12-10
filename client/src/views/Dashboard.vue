@@ -731,7 +731,8 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
 }
 
 .header-meta {
@@ -752,17 +753,20 @@ export default {
   margin-bottom: 1rem;
 }
 
+/* 200px minimum lets all five KPI tiles sit on one row at normal desktop widths
+   (about 1100px of content); a larger minimum leaves an orphan tile on a second row. */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-5);
 }
 
 .kpi-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
 }
 
 .kpi-header {
@@ -778,10 +782,10 @@ export default {
 }
 
 .kpi-value {
-  font-size: 2rem;
+  font-size: var(--text-3xl);
   font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
   letter-spacing: -0.025em;
 }
 
@@ -810,11 +814,16 @@ export default {
   background: #10b981;
 }
 
+/* At most two columns: the half-width cards sit side by side, one column when narrow.
+   A plain auto-fit would create a third track on wide screens. The full-width cards span every
+   track, so empty tracks never collapse and the two half-width cards leave a gap beside them.
+   The track minimum is half the container (minus the gap), so a third column can never fit;
+   the -1px keeps rounding from dropping two columns to one. */
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(360px, calc((100% - var(--space-5)) / 2 - 1px))), 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
 }
 
 .chart-card.full-width {
@@ -829,7 +838,8 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
+  flex-wrap: wrap;
+  gap: var(--space-8);
 }
 
 .donut-svg {
@@ -860,8 +870,8 @@ export default {
 /* Order Health Dashboard Styles */
 .order-health-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-6);
   align-items: center;
   padding: 1rem;
   min-height: 240px;

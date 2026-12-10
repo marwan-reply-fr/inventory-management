@@ -2,6 +2,9 @@
   <div class="language-switcher">
     <button
       class="language-button"
+      :class="{ compact }"
+      :aria-label="compact ? localeName : null"
+      :title="compact ? localeName : null"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -58,6 +61,10 @@
 import { ref } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
+defineProps({
+  compact: { type: Boolean, default: false }
+})
+
 const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
 const isDropdownOpen = ref(false)
@@ -94,6 +101,7 @@ const selectLanguage = (locale) => {
 }
 
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -108,6 +116,21 @@ const selectLanguage = (locale) => {
   color: #334155;
 }
 
+.language-button.compact {
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.language-button.compact .language-label,
+.language-button.compact .chevron {
+  display: none;
+}
+
+.language-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .language-button:hover {
   background: #f8fafc;
   border-color: #cbd5e1;
@@ -119,6 +142,8 @@ const selectLanguage = (locale) => {
 }
 
 .language-label {
+  flex: 1;
+  text-align: left;
   font-weight: 500;
 }
 
@@ -134,8 +159,10 @@ const selectLanguage = (locale) => {
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  top: auto;
+  right: auto;
   min-width: 160px;
   background: white;
   border: 1px solid #e2e8f0;
